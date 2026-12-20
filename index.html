@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Різдвяний Адвент-календар кіно</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
       /* Замініть ./bg.jpg на назву вашого файлу фону в репозиторії */
@@ -16,13 +19,15 @@
       --gold: #e6c28b;
       --text-dark: #3b2214;
       --border: rgba(248, 239, 228, 0.25);
+      --font-italic: "Cormorant Garamond", Georgia, "Times New Roman", serif;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-italic);
+      font-style: italic;
     }
 
     body {
@@ -71,13 +76,15 @@
     }
 
     h1 {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      font-weight: 700;
       color: var(--cream);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
     }
 
     .subtitle {
-      font-size: 0.98rem;
+      font-size: 1.25rem;
       color: var(--gold);
       margin-bottom: 18px;
     }
@@ -90,24 +97,24 @@
     }
 
     button, select {
-      background: rgba(248, 239, 228, 0.14);
+      background: rgba(248, 239, 228, 0.16);
       color: var(--cream);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 1.08rem;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.2s, transform 0.15s;
     }
 
     button:hover, select:hover {
-      background: rgba(248, 239, 228, 0.26);
+      background: rgba(248, 239, 228, 0.28);
     }
 
     button.active {
       background: var(--gold);
       color: var(--text-dark);
-      font-weight: 600;
       border-color: var(--gold);
     }
 
@@ -118,19 +125,19 @@
 
     .stats {
       margin-top: 14px;
-      font-size: 0.88rem;
-      color: rgba(248, 239, 228, 0.9);
+      font-size: 1.08rem;
+      color: rgba(248, 239, 228, 0.92);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 16px;
     }
 
     .card {
       position: relative;
-      min-height: 250px;
+      min-height: 265px;
       border-radius: 18px;
       overflow: hidden;
       display: flex;
@@ -149,7 +156,7 @@
 
     .card-closed-body {
       height: 100%;
-      min-height: 250px;
+      min-height: 265px;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -159,22 +166,22 @@
     }
 
     .day-num {
-      font-size: 2.3rem;
+      font-size: 2.8rem;
       font-weight: 700;
       color: var(--gold);
       line-height: 1;
     }
 
     .card-hint {
-      font-size: 0.8rem;
+      font-size: 1.05rem;
       margin-top: 8px;
-      color: rgba(248, 239, 228, 0.78);
+      color: rgba(248, 239, 228, 0.82);
     }
 
     .card-poster-wrap {
       position: relative;
       width: 100%;
-      height: 155px;
+      height: 165px;
       background: #4e2d1b;
       overflow: hidden;
     }
@@ -192,9 +199,9 @@
       left: 8px;
       background: rgba(45, 24, 14, 0.86);
       color: var(--gold);
-      font-size: 0.76rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
@@ -204,16 +211,16 @@
       right: 8px;
       background: #2f6b47;
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
     .card-info {
       background: var(--card-open);
       color: var(--text-dark);
-      padding: 11px 12px;
+      padding: 11px 13px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -221,14 +228,14 @@
     }
 
     .movie-title {
-      font-size: 0.92rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.18;
       margin-bottom: 4px;
     }
 
     .movie-year {
-      font-size: 0.78rem;
+      font-size: 0.98rem;
       color: #7c4d2f;
       font-weight: 600;
     }
@@ -253,7 +260,7 @@
       background: #f8efe4;
       color: var(--text-dark);
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
@@ -263,14 +270,14 @@
 
     .modal-poster {
       width: 100%;
-      height: 230px;
+      height: 245px;
       object-fit: cover;
       display: block;
       background: #4e2d1b;
     }
 
     .modal-body {
-      padding: 22px;
+      padding: 22px 24px;
     }
 
     .modal-close {
@@ -283,33 +290,35 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
+      font-style: normal;
       padding: 0;
     }
 
     .modal-day {
-      font-size: 0.82rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #8b5a3c;
-      text-transform: uppercase;
       letter-spacing: 1px;
       margin-bottom: 4px;
     }
 
     .modal h2 {
-      font-size: 1.4rem;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.1;
       margin-bottom: 4px;
     }
 
     .modal-meta {
-      font-size: 0.88rem;
+      font-size: 1.08rem;
       color: #6b432c;
       margin-bottom: 12px;
     }
 
     .modal-desc {
-      font-size: 0.94rem;
-      line-height: 1.5;
+      font-size: 1.2rem;
+      line-height: 1.42;
       margin-bottom: 18px;
     }
 
@@ -324,6 +333,7 @@
       color: var(--cream);
       border: none;
       padding: 10px 14px;
+      font-size: 1.12rem;
       font-weight: 600;
     }
 
@@ -336,7 +346,7 @@
   <div class="container">
     <header>
       <h1>Різдвяний Адвент-календар кіно</h1>
-      <p class="subtitle">24 затишних ігрових фільми з 1980-х і 1990-х до сьогодні: відкривай та зберігай щодня</p>
+      <p class="subtitle">24 затишні фільми: відкривай та зберігай щодня</p>
       <div class="controls">
         <select id="decadeFilter" aria-label="Фільтр за десятиліттям">
           <option value="all">Усі роки</option>
@@ -373,42 +383,58 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "advent_movies_fawn_v4";
-
-    const palettes = [
-      ["#3d2214", "#8f5938", "#f3d5a5"],
-      ["#2d3b32", "#6b533b", "#f6e7cf"],
-      ["#572b22", "#9c5e3a", "#f8dfc0"],
-      ["#38293b", "#7a5346", "#f4dec8"],
-      ["#243447", "#6f5945", "#f2e4d0"]
-    ];
+    const STORAGE_KEY = "advent_movies_fawn_v5";
 
     const movies = [
-      { day: 1, title: "Сам удома", year: 1990, genre: "Комедія, сімейний", desc: "Культова різдвяна історія про Кевіна, який випадково залишився сам удома та захищає будинок від грабіжників." },
-      { day: 2, title: "Сам удома 2: Загублений у Нью-Йорку", year: 1992, genre: "Комедія, пригоди", desc: "Кевін знову губиться у зимовому Нью-Йорку з кредитною карткою тата." },
-      { day: 3, title: "Поки ти спав", year: 1995, genre: "Ромком, мелодрама", desc: "Тепла різдвяна історія про дівчину, яка рятує чоловіка своєї мрії та несподівано закохується в його брата." },
-      { day: 4, title: "Інтуїція", year: 2001, genre: "Ромком, фентезі", desc: "Двоє незнайомців зустрічаються в різдвяній метушні та довіряють свою другу зустріч долі." },
-      { day: 5, title: "Реальна любов", year: 2003, genre: "Ромком, драма", desc: "Кілька зворушливих історій кохання, що переплітаються у Лондоні напередодні Різдва." },
-      { day: 6, title: "Привіт сім’ї!", year: 2005, genre: "Комедія, драма", desc: "Наречена приїжджає знайомитися з великою та ексцентричною родиною коханого на Різдво." },
-      { day: 7, title: "Просто друзі", year: 2005, genre: "Комедія, мелодрама", desc: "Успішний продюсер повертається в рідне містечко на свята й зустрічає своє шкільне кохання." },
-      { day: 8, title: "Хроніки Нарнії: Лев, чаклунка і шафа", year: 2005, genre: "Фентезі, пригоди", desc: "Чарівна зимова країна за дверцятами шафи, де завжди зима і немає Різдва." },
-      { day: 9, title: "Відпочинок за обміном", year: 2006, genre: "Ромком", desc: "Дві жінки з різних країн обмінюються будинками на свята і знаходять нове кохання." },
-      { day: 10, title: "Чотири Різдва", year: 2008, genre: "Комедія, мелодрама", desc: "Пара намагається за один день відвідати чотири окремі сімейні святкування." },
-      { day: 11, title: "12 різдвяних побачень", year: 2011, genre: "Ромком, фентезі", desc: "Кейт знову і знову переживає Святвечір, щоб знайти справжнє кохання." },
-      { day: 12, title: "Щасливого Різдва", year: 2019, genre: "Ромком, драма", desc: "Затишний зимовий Лондон, музика Джорджа Майкла та зустріч, яка змінює життя Кейт." },
-      { day: 13, title: "Маленькі жінки", year: 2019, genre: "Драма, класика", desc: "Тепла естетична історія сестер Марч, сповнена родинного тепла та зимового затишку." },
-      { day: 14, title: "Пара на свята", year: 2020, genre: "Ромком", desc: "Двоє незнайомців домовляються бути парою лише на свята, щоб рідні відстали з питаннями." },
-      { day: 15, title: "Замок на Різдво", year: 2021, genre: "Ромком", desc: "Американська письменниця їде до Шотландії, щоб купити старовинний замок у буркотливого герцога." },
-      { day: 16, title: "Дещо від Тіффані", year: 2022, genre: "Ромком", desc: "Переплутані подарунки з Тіффані напередодні Різдва зводять двох незнайомців." },
-      { day: 17, title: "Скрудж і Духи Різдва", year: 2026, genre: "Драма, фентезі", desc: "Нова різдвяна інтерпретація класичної історії про переосмислення життя та щедрість." },
-      { day: 18, title: "Інша Зої", year: 2023, genre: "Ромком", desc: "Після амнезії хлопець плутає письменницю зі своєю дівчиною та запрошує її на зимовий вікенд." },
-      { day: 19, title: "Зустрінемося наступного Різдва", year: 2024, genre: "Ромком", desc: "Романтична пригода у святковому Нью-Йорку в пошуках квитка на концерт." },
-      { day: 20, title: "Наш маленький секрет", year: 2024, genre: "Комедія, ромком", desc: "Колишні закохані змушені святкувати Різдво під одним дахом, приховуючи своє минуле." },
-      { day: 21, title: "Загадай бажання на Різдво (Сім'я напрокат)", year: 1997, genre: "Комедія, сімейний", desc: "Ніжна історія про те, як гра у ідеальну родину переростає у справжні почуття." },
-      { day: 22, title: "Міцний горішок", year: 1988, genre: "Бойовик, різдвяна класика", desc: "Культовий різдвяний екшн у хмарочосі Лос-Анджелеса, де Джон Макклейн рятує гостей свята." },
-      { day: 23, title: "Містер і місіс Різдво (Сім'янин)", year: 2000, genre: "Драма, фентезі", desc: "Успішний бізнесмен прокидається в іншому житті: з сім'єю та затишним будинком." },
-      { day: 24, title: "Різдвяна казка (Зі святом!)", year: 2008, genre: "Комедія, сімейний", desc: "Святкова комедія про пригоди, які стаються з героями в найчарівнішу ніч року." }
+      { day: 1, title: "Сам удома", year: 1990, genre: "Комедія, сімейний", theme: "house", desc: "Культова різдвяна історія про Кевіна, який випадково залишився сам удома та захищає будинок від грабіжників." },
+      { day: 2, title: "Сам удома 2: Загублений у Нью-Йорку", year: 1992, genre: "Комедія, пригоди", theme: "city", desc: "Кевін знову губиться у зимовому Нью-Йорку з кредитною карткою тата." },
+      { day: 3, title: "Поки ти спав", year: 1995, genre: "Ромком, мелодрама", theme: "train", desc: "Тепла різдвяна історія про дівчину, яка рятує чоловіка своєї мрії та несподівано закохується в його брата." },
+      { day: 4, title: "Інтуїція", year: 2001, genre: "Ромком, фентезі", theme: "stars", desc: "Двоє незнайомців зустрічаються в різдвяній метушні та довіряють свою другу зустріч долі." },
+      { day: 5, title: "Реальна любов", year: 2003, genre: "Ромком, драма", theme: "hearts", desc: "Кілька зворушливих історій кохання, що переплітаються у Лондоні напередодні Різдва." },
+      { day: 6, title: "Привіт сім’ї!", year: 2005, genre: "Комедія, драма", theme: "wreath", desc: "Наречена приїжджає знайомитися з великою та ексцентричною родиною коханого на Різдво." },
+      { day: 7, title: "Просто друзі", year: 2005, genre: "Комедія, мелодрама", theme: "snow", desc: "Успішний продюсер повертається в рідне містечко на свята й зустрічає своє шкільне кохання." },
+      { day: 8, title: "Хроніки Нарнії: Лев, чаклунка і шафа", year: 2005, genre: "Фентезі, пригоди", theme: "wardrobe", desc: "Чарівна зимова країна за дверцятами шафи, де завжди зима і немає Різдва." },
+      { day: 9, title: "Відпочинок за обміном", year: 2006, genre: "Ромком", theme: "keys", desc: "Дві жінки з різних країн обмінюються будинками на свята і знаходять нове кохання." },
+      { day: 10, title: "Чотири Різдва", year: 2008, genre: "Комедія, мелодрама", theme: "gifts", desc: "Пара намагається за один день відвідати чотири окремі сімейні святкування." },
+      { day: 11, title: "12 різдвяних побачень", year: 2011, genre: "Ромком, фентезі", theme: "clock", desc: "Кейт знову і знову переживає Святвечір, щоб знайти справжнє кохання." },
+      { day: 12, title: "Щасливого Різдва", year: 2019, genre: "Ромком, драма", theme: "lights", desc: "Затишний зимовий Лондон, музика Джорджа Майкла та зустріч, яка змінює життя Кейт." },
+      { day: 13, title: "Маленькі жінки", year: 2019, genre: "Драма, класика", theme: "book", desc: "Тепла естетична історія сестер Марч, сповнена родинного тепла та зимового затишку." },
+      { day: 14, title: "Пара на свята", year: 2020, genre: "Ромком", theme: "ribbon", desc: "Двоє незнайомців домовляються бути парою лише на свята, щоб рідні відстали з питаннями." },
+      { day: 15, title: "Замок на Різдво", year: 2021, genre: "Ромком", theme: "castle", desc: "Американська письменниця їде до Шотландії, щоб купити старовинний замок у буркотливого герцога." },
+      { day: 16, title: "Дещо від Тіффані", year: 2022, genre: "Ромком", theme: "box", desc: "Переплутані подарунки з Тіффані напередодні Різдва зводять двох незнайомців." },
+      { day: 17, title: "Скрудж і Духи Різдва", year: 2026, genre: "Драма, фентезі", theme: "lantern", desc: "Нова різдвяна інтерпретація класичної історії про переосмислення життя та щедрість." },
+      { day: 18, title: "Інша Зої", year: 2023, genre: "Ромком", theme: "snow", desc: "Після амнезії хлопець плутає письменницю зі своєю дівчиною та запрошує її на зимовий вікенд." },
+      { day: 19, title: "Зустрінемося наступного Різдва", year: 2024, genre: "Ромком", theme: "city", desc: "Романтична пригода у святковому Нью-Йорку в пошуках квитка на концерт." },
+      { day: 20, title: "Наш маленький секрет", year: 2024, genre: "Комедія, ромком", theme: "fireplace", desc: "Колишні закохані змушені святкувати Різдво під одним дахом, приховуючи своє минуле." },
+      { day: 21, title: "Загадай бажання на Різдво (Сім'я напрокат)", year: 1997, genre: "Комедія, сімейний", theme: "star", desc: "Ніжна історія про те, як гра у ідеальну родину переростає у справжні почуття." },
+      { day: 22, title: "Міцний горішок", year: 1988, genre: "Бойовик, різдвяна класика", theme: "tower", desc: "Культовий різдвяний екшн у хмарочосі Лос-Анджелеса, де Джон Макклейн рятує гостей свята." },
+      { day: 23, title: "Містер і місіс Різдво (Сім'янин)", year: 2000, genre: "Драма, фентезі", theme: "clock", desc: "Успішний бізнесмен прокидається в іншому житті: з сім'єю та затишним будинком." },
+      { day: 24, title: "Кучерявка Сью", year: 1991, genre: "Комедія, сімейний", theme: "curls", desc: "Добра зимова історія про маленьку винахідливу дівчинку та її вірного друга у великому місті." }
     ];
+
+    const themeStyles = {
+      house:     ["#4a2319", "#b35432", "#ffd494", "<polygon points='250,62 125,155 375,155' fill='#f8efe4' fill-opacity='0.22'/><rect x='155' y='155' width='190' height='115' rx='8' fill='#f8efe4' fill-opacity='0.14'/><rect x='228' y='195' width='44' height='75' fill='#ffd494' fill-opacity='0.45'/>"],
+      city:      ["#1b2a4a", "#3d5a80", "#f6d69c", "<rect x='90' y='110' width='55' height='170' fill='#f8efe4' fill-opacity='0.2'/><rect x='165' y='75' width='65' height='205' fill='#f8efe4' fill-opacity='0.28'/><rect x='250' y='125' width='50' height='155' fill='#f8efe4' fill-opacity='0.18'/><rect x='320' y='95' width='70' height='185' fill='#f8efe4' fill-opacity='0.24'/>"],
+      train:     ["#273c44", "#5c7c8a", "#fae1b4", "<line x1='40' y1='235' x2='460' y2='235' stroke='#fae1b4' stroke-width='5' stroke-opacity='0.5'/><rect x='110' y='130' width='260' height='85' rx='18' fill='#f8efe4' fill-opacity='0.2'/><circle cx='160' cy='225' r='18' fill='#ffd494' fill-opacity='0.6'/><circle cx='320' cy='225' r='18' fill='#ffd494' fill-opacity='0.6'/>"],
+      stars:     ["#2c1f3d", "#6e4b77", "#ffe4b8", "<circle cx='250' cy='155' r='78' fill='none' stroke='#ffe4b8' stroke-width='3' stroke-opacity='0.45'/><polygon points='250,92 268,136 316,139 279,170 291,216 250,190 209,216 221,170 184,139 232,136' fill='#ffe4b8' fill-opacity='0.35'/>"],
+      hearts:    ["#5c1d2b", "#b84a5a", "#ffe0d6", "<circle cx='215' cy='155' r='55' fill='#ffe0d6' fill-opacity='0.24'/><circle cx='285' cy='155' r='55' fill='#ffd494' fill-opacity='0.24'/>"],
+      wreath:    ["#233d2e", "#5b7d5c", "#f6deb0", "<circle cx='250' cy='160' r='72' fill='none' stroke='#9fd3a8' stroke-width='20' stroke-opacity='0.35'/><circle cx='250' cy='90' r='14' fill='#d9534f' fill-opacity='0.8'/>"],
+      snow:      ["#2d3f54", "#7b9ab8", "#ffffff", "<circle cx='130' cy='95' r='7' fill='#fff' fill-opacity='0.7'/><circle cx='240' cy='75' r='5' fill='#fff' fill-opacity='0.6'/><circle cx='365' cy='115' r='8' fill='#fff' fill-opacity='0.65'/><circle cx='190' cy='210' r='6' fill='#fff' fill-opacity='0.55'/><circle cx='320' cy='220' r='9' fill='#fff' fill-opacity='0.5'/>"],
+      wardrobe:  ["#27233a", "#5f4b78", "#d8ecff", "<rect x='155' y='72' width='190' height='195' rx='10' fill='#4b2e1d' fill-opacity='0.75' stroke='#e6c28b' stroke-width='4'/><line x1='250' y1='72' x2='250' y2='267' stroke='#e6c28b' stroke-width='3'/>"],
+      keys:      ["#54341e", "#a87246", "#fae5be", "<circle cx='185' cy='165' r='36' fill='none' stroke='#fae5be' stroke-width='7' stroke-opacity='0.65'/><line x1='221' y1='165' x2='340' y2='165' stroke='#fae5be' stroke-width='7' stroke-opacity='0.65'/><line x1='305' y1='165' x2='305' y2='196' stroke='#fae5be' stroke-width='7' stroke-opacity='0.65'/>"],
+      gifts:     ["#632424", "#b55239", "#f8e2b0", "<rect x='175' y='115' width='150' height='130' rx='10' fill='#f8efe4' fill-opacity='0.22'/><line x1='250' y1='115' x2='250' y2='245' stroke='#f8e2b0' stroke-width='10'/><line x1='175' y1='175' x2='325' y2='175' stroke='#f8e2b0' stroke-width='10'/>"],
+      clock:     ["#3a281d", "#8c6239", "#f7dfb0", "<circle cx='250' cy='162' r='74' fill='none' stroke='#f7dfb0' stroke-width='6' stroke-opacity='0.65'/><line x1='250' y1='162' x2='250' y2='112' stroke='#f7dfb0' stroke-width='6'/><line x1='250' y1='162' x2='290' y2='176' stroke='#f7dfb0' stroke-width='5'/>"],
+      lights:    ["#1e2e3d", "#496c7d", "#ffe5a3", "<path d='M60,115 Q250,205 440,115' fill='none' stroke='#ffe5a3' stroke-width='4' stroke-opacity='0.7'/><circle cx='145' cy='148' r='11' fill='#ffd166'/><circle cx='250' cy='164' r='11' fill='#ef476f'/><circle cx='355' cy='145' r='11' fill='#ffd166'/>"],
+      book:      ["#4a2c1d", "#8f5c3c", "#f9ebd2", "<rect x='125' y='96' width='125' height='155' rx='8' fill='#f8efe4' fill-opacity='0.28'/><rect x='250' y='96' width='125' height='155' rx='8' fill='#f8efe4' fill-opacity='0.22'/><line x1='250' y1='96' x2='250' y2='251' stroke='#e6c28b' stroke-width='4'/>"],
+      ribbon:    ["#572233", "#a85263", "#fae0d8", "<path d='M120,165 Q250,90 380,165 T120,165' fill='none' stroke='#fae0d8' stroke-width='8' stroke-opacity='0.5'/>"],
+      castle:    ["#2c3345", "#68738f", "#f2dfc0", "<rect x='145' y='135' width='210' height='130' fill='#f8efe4' fill-opacity='0.2'/><rect x='130' y='100' width='42' height='165' fill='#f8efe4' fill-opacity='0.28'/><rect x='328' y='100' width='42' height='165' fill='#f8efe4' fill-opacity='0.28'/>"],
+      box:       ["#1e4d5c", "#5d96a6", "#ffffff", "<rect x='160' y='118' width='180' height='126' rx='8' fill='#a8e6cf' fill-opacity='0.35'/><line x1='250' y1='118' x2='250' y2='244' stroke='#fff' stroke-width='12'/><line x1='160' y1='174' x2='340' y2='174' stroke='#fff' stroke-width='12'/>"],
+      lantern:   ["#3b2214", "#b86b2b", "#ffe3a3", "<polygon points='250,68 195,120 305,120' fill='#ffe3a3' fill-opacity='0.55'/><rect x='205' y='120' width='90' height='125' rx='10' fill='#ffbe55' fill-opacity='0.28'/>"],
+      fireplace: ["#4d1e14", "#b54b27", "#ffd08a", "<path d='M130,260 L130,130 Q250,85 370,130 L370,260 Z' fill='#f8efe4' fill-opacity='0.14'/><ellipse cx='250' cy='225' rx='55' ry='36' fill='#ff9f1c' fill-opacity='0.45'/>"],
+      star:      ["#38284a", "#7f5f94", "#fff0c2", "<polygon points='250,62 282,135 360,142 300,192 318,268 250,226 182,268 200,192 140,142 218,135' fill='#fff0c2' fill-opacity='0.32'/>"],
+      tower:     ["#262b38", "#5b6478", "#f7c588", "<rect x='205' y='52' width='90' height='230' fill='#f8efe4' fill-opacity='0.22'/><line x1='205' y1='110' x2='295' y2='110' stroke='#f7c588' stroke-width='3' stroke-opacity='0.6'/><line x1='205' y1='170' x2='295' y2='170' stroke='#f7c588' stroke-width='3' stroke-opacity='0.6'/>"],
+      curls:     ["#633424", "#c27a4d", "#fff1d6", "<circle cx='185' cy='155' r='36' fill='none' stroke='#fff1d6' stroke-width='7' stroke-opacity='0.5'/><circle cx='250' cy='135' r='44' fill='none' stroke='#fff1d6' stroke-width='7' stroke-opacity='0.6'/><circle cx='315' cy='155' r='36' fill='none' stroke='#fff1d6' stroke-width='7' stroke-opacity='0.5'/>"]
+    };
 
     let state = loadState();
     let allowAllDays = true;
@@ -442,8 +468,8 @@
     }
 
     function generatePosterSvg(movie) {
-      const [c1, c2, accent] = palettes[(movie.day - 1) % palettes.length];
-      const shortTitle = movie.title.length > 28 ? movie.title.slice(0, 26) + "..." : movie.title;
+      const [c1, c2, accent, art] = themeStyles[movie.theme] || themeStyles.snow;
+      const shortTitle = movie.title.length > 30 ? movie.title.slice(0, 28) + "..." : movie.title;
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="500" height="320" viewBox="0 0 500 320">
           <defs>
@@ -453,12 +479,11 @@
             </linearGradient>
           </defs>
           <rect width="500" height="320" fill="url(#bg)"/>
-          <circle cx="420" cy="65" r="90" fill="${accent}" fill-opacity="0.14"/>
-          <circle cx="80" cy="270" r="110" fill="${accent}" fill-opacity="0.1"/>
-          <rect x="24" y="24" width="452" height="272" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
-          <text x="50" y="72" fill="${accent}" font-size="20" font-weight="700" font-family="sans-serif" letter-spacing="2">DAY ${String(movie.day).padStart(2, "0")}</text>
-          <text x="50" y="168" fill="#f8efe4" font-size="30" font-weight="700" font-family="sans-serif">${escapeXml(shortTitle)}</text>
-          <text x="50" y="214" fill="${accent}" font-size="20" font-family="sans-serif">${movie.year}  |  ${escapeXml(movie.genre.split(",")[0])}</text>
+          ${art}
+          <rect x="18" y="18" width="464" height="284" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
+          <rect x="24" y="218" width="452" height="84" rx="12" fill="#1d100a" fill-opacity="0.58"/>
+          <text x="250" y="256" fill="#f8efe4" font-size="28" font-style="italic" font-family="Georgia, serif" text-anchor="middle">${escapeXml(shortTitle)}</text>
+          <text x="250" y="286" fill="${accent}" font-size="19" font-style="italic" font-family="Georgia, serif" text-anchor="middle">${movie.year} | ${escapeXml(movie.genre.split(",")[0])}</text>
         </svg>
       `;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
@@ -523,7 +548,7 @@
       });
 
       document.getElementById("stats").textContent =
-        `Відкрито: ${state.opened.length} / ${movies.length}  |  Переглянуто: ${state.watched.length} / ${movies.length}`;
+        `Відкрито: ${state.opened.length} / ${movies.length} | Переглянуто: ${state.watched.length} / ${movies.length}`;
     }
 
     function openModal(movie) {
