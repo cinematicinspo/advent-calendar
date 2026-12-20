@@ -10,8 +10,8 @@
       --bg-image: url("./bg.jpg");
       --bg-base: #7c4d2f;
       --bg-dark: #4a2c1a;
-      --card-bg: rgba(62, 36, 22, 0.84);
-      --card-open: rgba(246, 236, 222, 0.96);
+      --card-bg: rgba(62, 36, 22, 0.86);
+      --card-open: rgba(246, 236, 222, 0.97);
       --cream: #f8efe4;
       --gold: #e6c28b;
       --text-dark: #3b2214;
@@ -55,13 +55,13 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      background: rgba(58, 33, 20, 0.84);
+      background: rgba(58, 33, 20, 0.86);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -119,95 +119,130 @@
     .stats {
       margin-top: 14px;
       font-size: 0.88rem;
-      color: rgba(248, 239, 228, 0.88);
+      color: rgba(248, 239, 228, 0.9);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 16px;
     }
 
     .card {
       position: relative;
-      height: 185px;
+      min-height: 250px;
       border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+    }
+
+    .card-closed-body {
+      height: 100%;
+      min-height: 250px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      cursor: pointer;
-      background: var(--card-bg);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
-    }
-
-    .card.open {
-      background: var(--card-open);
-      color: var(--text-dark);
-      border-color: var(--gold);
     }
 
     .day-num {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 700;
       color: var(--gold);
       line-height: 1;
     }
 
-    .card.open .day-num {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: 0.95rem;
-      color: #8b5a3c;
-    }
-
     .card-hint {
       font-size: 0.8rem;
       margin-top: 8px;
-      color: rgba(248, 239, 228, 0.72);
+      color: rgba(248, 239, 228, 0.78);
     }
 
-    .movie-title {
-      font-size: 0.98rem;
+    .card-poster-wrap {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      background: #4e2d1b;
+      overflow: hidden;
+    }
+
+    .card-poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-day-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(45, 24, 14, 0.86);
+      color: var(--gold);
+      font-size: 0.76rem;
       font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    .movie-year {
-      font-size: 0.8rem;
-      color: #7c4d2f;
-      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
     .badge-watched {
       position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 1rem;
+      top: 8px;
+      right: 8px;
+      background: #2f6b47;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .card-info {
+      background: var(--card-open);
+      color: var(--text-dark);
+      padding: 11px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .movie-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .movie-year {
+      font-size: 0.78rem;
+      color: #7c4d2f;
+      font-weight: 600;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(28, 14, 8, 0.7);
+      background: rgba(28, 14, 8, 0.74);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 10;
+      z-index: 20;
     }
 
     .modal-backdrop.show {
@@ -218,58 +253,69 @@
       background: #f8efe4;
       color: var(--text-dark);
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       border-radius: 22px;
-      padding: 26px;
+      overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       border: 2px solid var(--gold);
       position: relative;
     }
 
+    .modal-poster {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      background: #4e2d1b;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(74, 44, 26, 0.1);
-      color: var(--text-dark);
+      top: 12px;
+      right: 12px;
+      background: rgba(45, 24, 14, 0.85);
+      color: #fff;
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       font-size: 1.1rem;
       padding: 0;
     }
 
     .modal-day {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #8b5a3c;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .modal h2 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       margin-bottom: 4px;
     }
 
     .modal-meta {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #6b432c;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-desc {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.5;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .modal-actions {
       display: flex;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .modal-actions button {
@@ -290,10 +336,11 @@
   <div class="container">
     <header>
       <h1>Різдвяний Адвент-календар кіно</h1>
-      <p class="subtitle">24 затишних ігрових фільми з 1990-х до сьогодні: відкривай та зберігай щодня</p>
+      <p class="subtitle">24 затишних ігрових фільми з 1980-х і 1990-х до сьогодні: відкривай та зберігай щодня</p>
       <div class="controls">
         <select id="decadeFilter" aria-label="Фільтр за десятиліттям">
           <option value="all">Усі роки</option>
+          <option value="1980">1980-ті</option>
           <option value="1990">1990-ті</option>
           <option value="2000">2000-ні</option>
           <option value="2010">2010-ті</option>
@@ -312,18 +359,29 @@
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <button class="modal-close" id="modalClose" aria-label="Закрити">✕</button>
-      <div class="modal-day" id="modalDay"></div>
-      <h2 id="modalTitle"></h2>
-      <div class="modal-meta" id="modalMeta"></div>
-      <p class="modal-desc" id="modalDesc"></p>
-      <div class="modal-actions">
-        <button id="modalWatchBtn" class="watched-btn">Позначити переглянутим</button>
+      <img id="modalPoster" class="modal-poster" alt="">
+      <div class="modal-body">
+        <div class="modal-day" id="modalDay"></div>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-actions">
+          <button id="modalWatchBtn" class="watched-btn" type="button">Позначити переглянутим</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "advent_movies_fawn_v3";
+    const STORAGE_KEY = "advent_movies_fawn_v4";
+
+    const palettes = [
+      ["#3d2214", "#8f5938", "#f3d5a5"],
+      ["#2d3b32", "#6b533b", "#f6e7cf"],
+      ["#572b22", "#9c5e3a", "#f8dfc0"],
+      ["#38293b", "#7a5346", "#f4dec8"],
+      ["#243447", "#6f5945", "#f2e4d0"]
+    ];
 
     const movies = [
       { day: 1, title: "Сам удома", year: 1990, genre: "Комедія, сімейний", desc: "Культова різдвяна історія про Кевіна, який випадково залишився сам удома та захищає будинок від грабіжників." },
@@ -342,12 +400,12 @@
       { day: 14, title: "Пара на свята", year: 2020, genre: "Ромком", desc: "Двоє незнайомців домовляються бути парою лише на свята, щоб рідні відстали з питаннями." },
       { day: 15, title: "Замок на Різдво", year: 2021, genre: "Ромком", desc: "Американська письменниця їде до Шотландії, щоб купити старовинний замок у буркотливого герцога." },
       { day: 16, title: "Дещо від Тіффані", year: 2022, genre: "Ромком", desc: "Переплутані подарунки з Тіффані напередодні Різдва зводять двох незнайомців." },
-      { day: 17, title: "У дусі Різдва (Скрудж)", year: 2022, genre: "Комедія, мюзикл", desc: "Сучасна яскрава версія класичної історії про перевиховання скнари Скруджа." },
+      { day: 17, title: "Скрудж і Духи Різдва", year: 2026, genre: "Драма, фентезі", desc: "Нова різдвяна інтерпретація класичної історії про переосмислення життя та щедрість." },
       { day: 18, title: "Інша Зої", year: 2023, genre: "Ромком", desc: "Після амнезії хлопець плутає письменницю зі своєю дівчиною та запрошує її на зимовий вікенд." },
       { day: 19, title: "Зустрінемося наступного Різдва", year: 2024, genre: "Ромком", desc: "Романтична пригода у святковому Нью-Йорку в пошуках квитка на концерт." },
       { day: 20, title: "Наш маленький секрет", year: 2024, genre: "Комедія, ромком", desc: "Колишні закохані змушені святкувати Різдво під одним дахом, приховуючи своє минуле." },
-      { day: 21, title: "Загадай бажання на Різдво (Сім'я напрокат)", year: 1997, genre: "Комедія, сімейний", desc: "Ніжна історія про те, як гра у «ідеальну родину» переростає у справжні почуття." },
-      { day: 22, title: "Лицар перед Різдвом", year: 2019, genre: "Ромком, фентезі", desc: "Середньовічний лицар магічно потрапляє в сучасне містечко напередодні свят." },
+      { day: 21, title: "Загадай бажання на Різдво (Сім'я напрокат)", year: 1997, genre: "Комедія, сімейний", desc: "Ніжна історія про те, як гра у ідеальну родину переростає у справжні почуття." },
+      { day: 22, title: "Міцний горішок", year: 1988, genre: "Бойовик, різдвяна класика", desc: "Культовий різдвяний екшн у хмарочосі Лос-Анджелеса, де Джон Макклейн рятує гостей свята." },
       { day: 23, title: "Містер і місіс Різдво (Сім'янин)", year: 2000, genre: "Драма, фентезі", desc: "Успішний бізнесмен прокидається в іншому житті: з сім'єю та затишним будинком." },
       { day: 24, title: "Різдвяна казка (Зі святом!)", year: 2008, genre: "Комедія, сімейний", desc: "Святкова комедія про пригоди, які стаються з героями в найчарівнішу ніч року." }
     ];
@@ -360,13 +418,50 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            opened: Array.isArray(parsed.opened) ? parsed.opened : [],
+            watched: Array.isArray(parsed.watched) ? parsed.watched : []
+          };
+        }
       } catch (e) {}
       return { opened: [], watched: [] };
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function generatePosterSvg(movie) {
+      const [c1, c2, accent] = palettes[(movie.day - 1) % palettes.length];
+      const shortTitle = movie.title.length > 28 ? movie.title.slice(0, 26) + "..." : movie.title;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="500" height="320" viewBox="0 0 500 320">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="320" fill="url(#bg)"/>
+          <circle cx="420" cy="65" r="90" fill="${accent}" fill-opacity="0.14"/>
+          <circle cx="80" cy="270" r="110" fill="${accent}" fill-opacity="0.1"/>
+          <rect x="24" y="24" width="452" height="272" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
+          <text x="50" y="72" fill="${accent}" font-size="20" font-weight="700" font-family="sans-serif" letter-spacing="2">DAY ${String(movie.day).padStart(2, "0")}</text>
+          <text x="50" y="168" fill="#f8efe4" font-size="30" font-weight="700" font-family="sans-serif">${escapeXml(shortTitle)}</text>
+          <text x="50" y="214" fill="${accent}" font-size="20" font-family="sans-serif">${movie.year}  |  ${escapeXml(movie.genre.split(",")[0])}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
     function render() {
@@ -395,15 +490,22 @@
 
         if (isOpen) {
           card.innerHTML = `
-            <span class="day-num">${movie.day}</span>
-            ${isWatched ? '<span class="badge-watched" title="Переглянуто">★</span>' : ""}
-            <div class="movie-title">${movie.title}</div>
-            <div class="movie-year">${movie.year}</div>
+            <div class="card-poster-wrap">
+              <img src="${generatePosterSvg(movie)}" alt="${escapeXml(movie.title)}">
+              <span class="card-day-pill">День ${movie.day}</span>
+              ${isWatched ? '<span class="badge-watched">Переглянуто</span>' : ""}
+            </div>
+            <div class="card-info">
+              <div class="movie-title">${escapeXml(movie.title)}</div>
+              <div class="movie-year">${movie.year}</div>
+            </div>
           `;
         } else {
           card.innerHTML = `
-            <div class="day-num">${movie.day}</div>
-            <div class="card-hint">${locked ? "Ще закрито" : "Натисни, щоб відкрити"}</div>
+            <div class="card-closed-body">
+              <div class="day-num">${movie.day}</div>
+              <div class="card-hint">${locked ? "Ще закрито" : "Натисни, щоб відкрити"}</div>
+            </div>
           `;
         }
 
@@ -426,6 +528,8 @@
 
     function openModal(movie) {
       currentDay = movie.day;
+      document.getElementById("modalPoster").src = generatePosterSvg(movie);
+      document.getElementById("modalPoster").alt = movie.title;
       document.getElementById("modalDay").textContent = `День ${movie.day}`;
       document.getElementById("modalTitle").textContent = movie.title;
       document.getElementById("modalMeta").textContent = `${movie.year} | ${movie.genre}`;
@@ -455,7 +559,8 @@
       else state.watched.splice(idx, 1);
       saveState();
       render();
-      openModal(movies.find(m => m.day === currentDay));
+      const currentMovie = movies.find(m => m.day === currentDay);
+      if (currentMovie) openModal(currentMovie);
     });
 
     document.getElementById("decadeFilter").addEventListener("change", render);
