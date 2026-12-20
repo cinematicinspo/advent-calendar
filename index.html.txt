@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Різдвяний Адвент-календар кіно</title>
+  <style>
+    :root {
+      --bg-base: #7c4d2f;
+      --bg-dark: #4a2c1a;
+      --card-bg: rgba(62, 36, 22, 0.82);
+      --card-open: rgba(246, 236, 222, 0.94);
+      --cream: #f8efe4;
+      --gold: #e6c28b;
+      --text-dark: #3b2214;
+      --border: rgba(248, 239, 228, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--cream);
+      background-color: var(--bg-base);
+      /* Легкий CSS-фон у стилі fawn print (оленяче хутро) */
+      background-image:
+        radial-gradient(ellipse 22px 16px at 18% 22%, rgba(248, 235, 220, 0.72) 0%, rgba(248, 235, 220, 0) 70%),
+        radial-gradient(ellipse 14px 12px at 42% 14%, rgba(248, 235, 220, 0.65) 0%, rgba(248, 235, 220, 0) 70%),
+        radial-gradient(ellipse 24px 18px at 78% 28%, rgba(248, 235, 220, 0.7) 0%, rgba(248, 235, 220, 0) 70%),
+        radial-gradient(ellipse 16px 14px at 64% 58%, rgba(248, 235, 220, 0.68) 0%, rgba(248, 235, 220, 0) 70%),
+        radial-gradient(ellipse 20px 15px at 28% 72%, rgba(248, 235, 220, 0.65) 0%, rgba(248, 235, 220, 0) 70%),
+        radial-gradient(ellipse 15px 12px at 86% 80%, rgba(248, 235, 220, 0.62) 0%, rgba(248, 235, 220, 0) 70%),
+        radial-gradient(ellipse 18px 14px at 10% 88%, rgba(248, 235, 220, 0.6) 0%, rgba(248, 235, 220, 0) 70%),
+        radial-gradient(ellipse 13px 11px at 52% 86%, rgba(248, 235, 220, 0.6) 0%, rgba(248, 235, 220, 0) 70%),
+        linear-gradient(135deg, #915c3a 0%, #6b3f24 50%, #835032 100%);
+      background-size: 220px 220px;
+      background-attachment: fixed;
+      padding: 24px 16px 48px;
+    }
+
+    /* Напівпрозоре затемнення для гарної читабельності */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 24, 14, 0.35);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      background: rgba(58, 33, 20, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--cream);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button, select {
+      background: rgba(248, 239, 228, 0.14);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    button:hover, select:hover {
+      background: rgba(248, 239, 228, 0.26);
+    }
+
+    button.active {
+      background: var(--gold);
+      color: var(--text-dark);
+      font-weight: 600;
+      border-color: var(--gold);
+    }
+
+    select option {
+      background: #4a2c1a;
+      color: var(--cream);
+    }
+
+    .stats {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: rgba(248, 239, 228, 0.85);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      height: 185px;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+    }
+
+    .card.open {
+      background: var(--card-open);
+      color: var(--text-dark);
+      border-color: var(--gold);
+    }
+
+    .day-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .card.open .day-num {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 0.95rem;
+      color: #8b5a3c;
+    }
+
+    .card-hint {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      color: rgba(248, 239, 228, 0.72);
+    }
+
+    .movie-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .movie-year {
+      font-size: 0.8rem;
+      color: #7c4d2f;
+      font-weight: 600;
+    }
+
+    .badge-watched {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 1rem;
+    }
+
+    /* Модальне вікно */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 14, 8, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #f8efe4;
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(74, 44, 26, 0.1);
+      color: var(--text-dark);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      padding: 0;
+    }
+
+    .modal-day {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #8b5a3c;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .modal h2 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-meta {
+      font-size: 0.9rem;
+      color: #6b432c;
+      margin-bottom: 14px;
+    }
+
+    .modal-desc {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      background: #5c3721;
+      color: var(--cream);
+      border: none;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+
+    .modal-actions button.watched-btn.is-watched {
+      background: #2f6b47;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Різдвяний Адвент-календар кіно</h1>
+      <p class="subtitle">24 затишних ігрових фільми з 1990-х до сьогодні — відкривай та зберігай щодня</p>
+      <div class="controls">
+        <select id="decadeFilter" aria-label="Фільтр за десятиліттям">
+          <option value="all">Усі роки</option>
+          <option value="1990">1990-ті</option>
+          <option value="2000">2000-ні</option>
+          <option value="2010">2010-ті</option>
+          <option value="2020">2020-ті</option>
+        </select>
+        <button id="toggleUnlockBtn" class="active">Режим: усі дні відкриті</button>
+        <button id="onlyWatchedBtn">Тільки переглянуті</button>
+        <button id="resetBtn">Скинути прогрес</button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Закрити">✕</button>
+      <div class="modal-day" id="modalDay"></div>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button id="modalWatchBtn" class="watched-btn">Позначити переглянутим</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "advent_movies_fawn_v1";
+
+    const movies = [
+      { day: 1, title: "Сам удома", year: 1990, genre: "Комедія, сімейний", desc: "Культова різдвяна історія про Кевіна, який випадково залишився сам удома та захищає будинок від грабіжників." },
+      { day: 2, title: "Сам удома 2: Загублений у Нью-Йорку", year: 1992, genre: "Комедія, пригоди", desc: "Кевін знову губиться — цього разу в зимовому Нью-Йорку з кредитною карткою тата." },
+      { day: 3, title: "Поки ти спав", year: 1995, genre: "Ромком, мелодрама", desc: "Тепла різдвяна історія про дівчину, яка рятує чоловіка своєї мрії та несподівано закохується в його брата." },
+      { day: 4, title: "Інтуїція", year: 2001, genre: "Ромком, фентезі", desc: "Двоє незнайомців зустрічаються в різдвяній метушні та довіряють свою другу зустріч долі." },
+      { day: 5, title: "Реальна любов", year: 2003, genre: "Ромком, драма", desc: "Кілька зворушливих історій кохання, що переплітаються у Лондоні напередодні Різдва." },
+      { day: 6, title: "Привіт сім’ї!", year: 2005, genre: "Комедія, драма", desc: "Чопорна наречена приїжджає знайомитися з великою та ексцентричною родиною коханого на Різдво." },
+      { day: 7, title: "Просто друзі", year: 2005, genre: "Комедія, мелодрама", desc: "Успішний продюсер повертається в рідне містечко на свята й зустрічає своє шкільне кохання." },
+      { day: 8, title: "Хроніки Нарнії: Лев, чаклунка і шафа", year: 2005, genre: "Фентезі, пригоди", desc: "Чарівна зимова країна за дверцятами шафи, де завжди зима і немає Різдва." },
+      { day: 9, title: "Відпочинок за обміном", year: 2006, genre: "Ромком", desc: "Дві жінки з різних країн обмінюються будинками на свята і знаходять нове кохання." },
+      { day: 10, title: "Чотири Різдва", year: 2008, genre: "Комедія, мелодрама", desc: "Пара намагається за один день відвідати чотири окремі сімейні святкування." },
+      { day: 11, title: "12 різдвяних побачень", year: 2011, genre: "Ромком, фентезі", desc: "Кейт знову і знову переживає Святвечір, щоб знайти справжнє кохання." },
+      { day: 12, title: "Щасливого Різдва", year: 2019, genre: "Ромком, драма", desc: "Затишний зимовий Лондон, музика Джорджа Майкла та зустріч, яка змінює життя Кейт." },
+      { day: 13, title: "Маленькі жінки", year: 2019, genre: "Драма, класика", desc: "Тепла, естетична історія сестер Марч, сповнена родинного тепла та зимового затишку." },
+      { day: 14, title: "Пара на свята", year: 2020, genre: "Ромком", desc: "Двоє незнайомців домовляються бути парою лише на свята, щоб рідні відстали з питаннями." },
+      { day: 15, title: "Замок на Різдво", year: 2021, genre: "Ромком", desc: "Американська письменниця їде до Шотландії, щоб купити старовинний замок у буркотливого герцога." },
+      { day: 16, title: "Дещо від Тіффані", year: 2022, genre: "Ромком", desc: "Переплутані подарунки з Тіффані напередодні Різдва зводять двох незнайомців." },
+      { day: 17, title: "У дусі Різдва (Скрудж)", year: 2022, genre: "Комедія, мюзикл", desc: "Сучасна, яскрава та весела версія класичної історії про перевиховання скнари Скруджа." },
+      { day: 18, title: "Інша Зої", year: 2023, genre: "Ромком", desc: "Після амнезії хлопець плутає письменницю зі своєю дівчиною та запрошує її на зимовий вікенд." },
+      { day: 19, title: "Зустрінемося наступного Різдва", year: 2024, genre: "Ромком", desc: "Романтична пригода у святковому Нью-Йорку в пошуках квитка на концерт." },
+      { day: 20, title: "Наш маленький секрет", year: 2024, genre: "Комедія, ромком", desc: "Колишні закохані змушені святкувати Різдво під одним дахом, приховуючи своє минуле." },
+      { day: 21, title: "Загадай бажання на Різдво (Сім'я напрокат)", year: 1997, genre: "Комедія, сімейний", desc: "Ніжна історія про те, як гра у «ідеальну родину» переростає у справжні почуття." },
+      { day: 22, title: "Лицар перед Різдвом", year: 2019, genre: "Ромком, фентезі", desc: "Середньовічний лицар магічно потрапляє в сучасне містечко напередодні свят." },
+      { day: 23, title: "Містер і місіс Різдво (Сім'янин)", year: 2000, genre: "Драма, фентезі", desc: "Успішний бізнесмен прокидається в іншому житті — з сім'єю та затишним будинком." },
+      { day: 24, title: "Різдвяна казка (Зі святом!)", year: 2008, genre: "Комедія, сімейний", desc: "Святкова комедія про пригоди, які стаються з героями в найчарівнішу ніч року." }
+    ];
+
+    let state = loadState();
+    let allowAllDays = true;
+    let onlyWatched = false;
+    let currentDay = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { opened: [], watched: [] };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      const filter = document.getElementById("decadeFilter").value;
+      const todayDay = new Date().getMonth() === 11 ? new Date().getDate() : 24;
+
+      grid.innerHTML = "";
+
+      const filtered = movies.filter(m => {
+        if (onlyWatched && !state.watched.includes(m.day)) return false;
+        if (filter !== "all") {
+          const dec = Math.floor(m.year / 10) * 10;
+          if (String(dec) !== filter) return false;
+        }
+        return true;
+      });
+
+      filtered.forEach(movie => {
+        const isOpen = state.opened.includes(movie.day);
+        const isWatched = state.watched.includes(movie.day);
+        const locked = !allowAllDays && movie.day > todayDay;
+
+        const card = document.createElement("div");
+        card.className = "card" + (isOpen ? " open" : "");
+
+        if (isOpen) {
+          card.innerHTML = `
+            <span class="day-num">${movie.day}</span>
+            ${isWatched ? '<span class="badge-watched" title="Переглянуто">★</span>' : ''}
+            <div class="movie-title">${movie.title}</div>
+            <div class="movie-year">${movie.year}</div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="day-num">${movie.day}</div>
+            <div class="card-hint">${locked ? "Ще закрито" : "Натисни, щоб відкрити"}</div>
+          `;
+        }
+
+        card.addEventListener("click", () => {
+          if (locked) return;
+          if (!state.opened.includes(movie.day)) {
+            state.opened.push(movie.day);
+            saveState();
+            render();
+          }
+          openModal(movie);
+        });
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById("stats").textContent =
+        `Відкрито: ${state.opened.length} / ${movies.length}  •  Переглянуто: ${state.watched.length} / ${movies.length}`;
+    }
+
+    function openModal(movie) {
+      currentDay = movie.day;
+      document.getElementById("modalDay").textContent = `День ${movie.day}`;
+      document.getElementById("modalTitle").textContent = movie.title;
+      document.getElementById("modalMeta").textContent = `${movie.year} • ${movie.genre}`;
+      document.getElementById("modalDesc").textContent = movie.desc;
+
+      const btn = document.getElementById("modalWatchBtn");
+      const watched = state.watched.includes(movie.day);
+      btn.textContent = watched ? "Переглянуто ★ (скасувати)" : "Позначити переглянутим";
+      btn.classList.toggle("is-watched", watched);
+
+      document.getElementById("modalBackdrop").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("show");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    document.getElementById("modalWatchBtn").addEventListener("click", () => {
+      if (currentDay === null) return;
+      const idx = state.watched.indexOf(currentDay);
+      if (idx === -1) state.watched.push(currentDay);
+      else state.watched.splice(idx, 1);
+      saveState();
+      render();
+      openModal(movies.find(m => m.day === currentDay));
+    });
+
+    document.getElementById("decadeFilter").addEventListener("change", render);
+
+    document.getElementById("toggleUnlockBtn").addEventListener("click", e => {
+      allowAllDays = !allowAllDays;
+      e.target.classList.toggle("active", allowAllDays);
+      e.target.textContent = allowAllDays ? "Режим: усі дні відкриті" : "Режим: за датою";
+      render();
+    });
+
+    document.getElementById("onlyWatchedBtn").addEventListener("click", e => {
+      onlyWatched = !onlyWatched;
+      e.target.classList.toggle("active", onlyWatched);
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Скинути всі відкриті дні та позначки перегляду?")) {
+        state = { opened: [], watched: [] };
+        saveState();
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
